@@ -69,7 +69,7 @@ Suppose we agree on a prior distribution $\alpha$ over weights. Instead of trans
 
 $$
 L_{\mathrm{var}}(\beta)
-= \operatorname{KL}_2(\beta\Vert\alpha)
+= \mathrm{KL}_2(\beta\Vert\alpha)
 + \mathbb{E}_{\theta\sim\beta}[L_{p_\theta}(y_{1:n}\mid x_{1:n})],
 $$
 
@@ -86,10 +86,10 @@ Bayes’ rule gives the gap between the variational and Bayesian lengths.
 
 $$
 L_{\mathrm{var}}(\beta)
-= L_{\mathrm{Bayes}} + \operatorname{KL}_2(\beta\Vert\pi_D).
+= L_{\mathrm{Bayes}} + \mathrm{KL}_2(\beta\Vert\pi_D).
 $$
 
-The variational length equals the Bayesian length when $\beta$ is the exact posterior. To see the order of the KL arguments, substitute the posterior proportional to the prior times the label likelihood into the logarithm in $\operatorname{KL}_2(\beta\Vert\pi_D)$. Equation (4.1) in the paper prints them in reverse. A long variational code could reflect a poor posterior approximation, an optimization problem, or a long exact Bayesian code. The experiments leave that question open. [Paper, §§3.3 and 4](https://arxiv.org/pdf/1802.07044)
+The variational length equals the Bayesian length when $\beta$ is the exact posterior. To see the order of the KL arguments, substitute the posterior proportional to the prior times the label likelihood into the logarithm in $\mathrm{KL}_2(\beta\Vert\pi_D)$. Equation (4.1) in the paper prints them in reverse. A long variational code could reflect a poor posterior approximation, an optimization problem, or a long exact Bayesian code. The experiments leave that question open. [Paper, §§3.3 and 4](https://arxiv.org/pdf/1802.07044)
 
 ## Prequential coding along the training curve
 
