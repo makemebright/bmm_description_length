@@ -125,11 +125,11 @@ Here is a small example. With two classes, the first two labels cost two bits. I
 
 On MNIST, the authors compare a uniform predictor, a small MLP, and a VGG-like network with eight convolutional layers. On CIFAR-10 they test an MLP, a shallow network, a small CNN, and two versions of a 13-layer VGG-like network. VGGa and VGGb share the same layer architecture. VGGb adds batch normalization and data augmentation. Both use dropout, and Appendix D reports training with Adam. The code changes substantially with the training recipe even when the underlying convolutional layers are the same.
 
-The left panel below shows the price of the next block given the data decoded so far. The right panel adds those prices over the run and subtracts what a uniform encoder would have paid. VGGb finishes with the largest saving. VGGa can have reasonably cheap late blocks and still finish much closer to the uniform baseline because of its expensive start. [Paper, §3.4, Figure 2, and Appendix D](https://arxiv.org/pdf/1802.07044#page=8)
+The upper-left panel shows the price of the next block given the data decoded so far. The upper-right panel adds those prices over the run and subtracts what a uniform encoder would have paid. The lower panels show next-block accuracy and the cumulative compression ratio. VGGb finishes with the largest saving. VGGa can have reasonably cheap late blocks and still finish much closer to the uniform baseline because of its expensive start. [Paper, §3.4, Figure 2, and Appendix D](https://arxiv.org/pdf/1802.07044#page=8)
 
-![Two CIFAR-10 panels compare five predictors by bits per label in the next block and cumulative gap to uniform. VGGb finishes furthest below uniform on cumulative cost.](images/cifar-learning-curves.png)
+![Four CIFAR-10 panels compare the next-block cost and accuracy, cumulative gap to uniform, and compression ratio across five predictors. VGGb finishes furthest below uniform on cumulative cost.](images/cifar-learning-curves.png)
 
-*Figure 4. Redrawn from the two upper panels of Figure 2 in Blier and Ollivier. Crossing the dotted line on the left means the next block is cheaper than uniform. Crossing it on the right means the entire prefix is cheaper.*
+*Figure 4. In the upper-left panel, crossing below the dotted line means the next block is cheaper than uniform. In the upper-right panel, it means the entire prefix is cheaper.* [Original Figure 2, Blier and Ollivier (2018)](https://arxiv.org/pdf/1802.07044v5#page=8)
 
 ## Where the savings come from
 
@@ -158,9 +158,9 @@ $$
 
 A switch is worthwhile when the improvement in label coding pays for the schedule. In **self-switching**, the candidates are checkpoints at different stopping times for the same architecture. Both sides can reconstruct the chosen checkpoint from the prefix they share. For each block, the authors record the next-block loss at different checkpoints, then encode the chosen epoch count along with the labels. It is legitimate for the sender to look at those labels when choosing the schedule. The decoder learns that choice from the schedule bits, which are charged to the code.
 
-![Cumulative CIFAR-10 codelength relative to uniform for the shallow network and VGGb, each run with and without self-switching. The self-switch variants avoid much of the early positive gap.](images/cifar-self-switch.png)
+![Four CIFAR-10 panels compare the shallow network and VGGb with and without self-switching. In the upper-right panel, self-switching reduces the early positive gap to uniform.](images/cifar-self-switch.png)
 
-*Figure 5. Redrawn from the upper-right panel of Figure 3 in Blier and Ollivier. Dashed lines use self-switching. The zero line represents the uniform code.*
+*Figure 5. Dashed lines use self-switching. In the upper-right panel, the zero line represents the uniform code.* [Original Figure 3, Blier and Ollivier (2018)](https://arxiv.org/pdf/1802.07044v5#page=16)
 
 On CIFAR-10, switching saves **10.7 kbit** relative to the ordinary prequential code, using the displayed values. Self-switching comes within **0.3 kbit** of the full switch result. On MNIST the difference is much smaller. The reported final test accuracies are identical across the three schedules on each dataset. The message lengths capture the cost of the predictions made along the way. [Paper, Figure 2 and Appendix E](https://arxiv.org/pdf/1802.07044)
 
@@ -174,7 +174,7 @@ Figure 6 follows a variationally trained MLP with three hidden layers of 200 uni
 
 ![Variational bits per label across epochs for true and random MNIST labels. The true-label total drops far below the uniform baseline, and the random-label total settles near it. Dashed curves show weight costs.](images/mnist-random-labels.png)
 
-*Figure 6. Redrawn from Figure 1 in Blier and Ollivier. The solid curves include both labels and weights. Dashed curves isolate the KL contribution of the weights.*
+*Figure 6. The solid curves include both labels and weights. Dashed curves isolate the KL contribution of the weights.* [Original Figure 1, Blier and Ollivier (2018)](https://arxiv.org/pdf/1802.07044v5#page=2)
 
 ## What the comparison tells us
 
