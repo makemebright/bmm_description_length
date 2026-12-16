@@ -69,8 +69,7 @@ Suppose we agree on a prior distribution $\alpha$ over weights. Instead of trans
 
 $$
 L_{\mathrm{var}}(\beta)
-= \mathrm{KL}_2(\beta\Vert\alpha)
-+ \mathbb{E}_{\theta\sim\beta}[L_{p_\theta}(y_{1:n}\mid x_{1:n})],
+= \mathrm{KL}_2(\beta\Vert\alpha) + \mathbb{E}_{\theta\sim\beta}[L_{p_\theta}(y_{1:n}\mid x_{1:n})],
 $$
 
 where the subscript $2$ means the KL divergence is measured in bits. The first term is the net cost of specifying weights this way. The second pays for the labels under the sampled weights. Blier and Ollivier use an isotropic Gaussian prior and a Gaussian $\beta$ with a learned diagonal covariance. Appendix C uses one Monte Carlo draw per estimate of the objective and its gradient. The reported test accuracies are for a draw from $\beta$, mirroring the predictor used to code the labels. [Paper, §3.3 and Appendix C](https://arxiv.org/pdf/1802.07044#page=5)
